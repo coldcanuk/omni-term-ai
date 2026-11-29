@@ -26,6 +26,10 @@ jobs:
           sudo apt-get install -y neovim tmux man-db shellcheck
           nvim --version | head -1
           tmux -V
+      - name: Check docs index
+        run: |
+          python3 scripts/check-docs.py
+          python3 scripts/test_check_docs.py
       - name: Verify DESTDIR layout
         run: sh packaging/tests/verify-install.sh
       - name: Build Debian package

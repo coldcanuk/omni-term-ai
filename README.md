@@ -2,6 +2,10 @@
 
 A tmux-based terminal workspace with Neovim and pluggable shell AI assistants ("harnesses"). The Command Center window shows two AI assistants side by side (top-left and top-right panes) plus a plain terminal pane below; an Editor window runs a packaged Neovim with DeepSeek Fill-In-The-Middle (FIM) code completion.
 
+The working plan is [docs/plan/2026-10-13-audit-0.3.0.md](docs/plan/2026-10-13-audit-0.3.0.md). The launch path is [docs/graph/workspace-launch.mmd](docs/graph/workspace-launch.mmd).
+
+`docs/toc.jsonl` is the index. `python3 scripts/check-docs.py` checks it.
+
 ## Table of Contents
 
 - [Requirements](#requirements)

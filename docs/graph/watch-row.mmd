@@ -1,0 +1,23 @@
+%% Watch row, as omni-ceci-detect, omni-watch-row, and omni-watch-move run.
+flowchart TD
+  attach["session attach"] --> flag{"@omni_ceci_detect already 1"}
+  flag -->|no| bg["run-shell -b omni-ceci-detect"]
+  flag -->|yes| keys
+  bg --> loop["each second, every pane"]
+  loop --> marked{"@omni_watch_row is 1"}
+  marked -->|yes| skip["skip pane"]
+  marked -->|no| cap["capture-pane"]
+  cap --> line{"line has /cecicela and --watch"}
+  line -->|no| loop
+  line -->|yes| dir{"--work-dir parsed"}
+  dir -->|ceci on PATH| ceci["OMNI_WATCH_CMD=ceci status --watch"]
+  dir -->|no ceci| sleep["placeholder sleep pane"]
+  dir -->|no dir| row
+  ceci --> row["omni-watch-row that pane"]
+  sleep --> row
+  prefix["Prefix+Shift+W"] --> row
+  row --> size{"width at least 82\nheight at least band+2"}
+  size -->|no| die["print size and exit 1"]
+  size -->|yes| split["split 24-row band, 25 with pane-border-status\n80-column watch pane\nmark @omni_watch_row and role"]
+  keys["Prefix+Alt h/j/k/l"] --> move["omni-watch-move left|down|up|right"]
+  move --> slide["slide the row past the neighbor\nor flip the 80-column pane"]
