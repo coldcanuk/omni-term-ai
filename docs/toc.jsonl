@@ -1,0 +1,14 @@
+{"kind": "plan", "path": "docs/plan/2026-10-13-audit-0.3.0.md", "title": "Audit remediation 0.3.0", "summary": "Working plan for this repository. Written 2026-10-13 against /usr/local/src/omni-term-ai. Every card is in Done. VERSION is 0.3.0."}
+{"kind": "plan", "path": "docs/plan/kanban.html", "title": "0.3.0 kanban", "summary": "Visual board for the 0.3.0 audit plan. Cards match docs/plan/2026-10-13-audit-0.3.0.md."}
+{"kind": "graph", "path": "docs/graph/workspace-launch.mmd", "title": "Workspace launch", "summary": "From launch-ai-workspace through jumpbox, harness check, tmux layout, secret inject, ceci detect, and attach."}
+{"kind": "graph", "path": "docs/graph/key-backends.mmd", "title": "Secret backends", "summary": "How omni-secret picks secret-tool, macOS security, pass, or a 0600 file, and how a missing key stays unset."}
+{"kind": "graph", "path": "docs/graph/watch-row.mmd", "title": "Watch row", "summary": "Prefix+Shift+W, omni-ceci-detect on /cecicela --watch, and Prefix+Alt hjkl to move the row."}
+{"kind": "knowledge", "path": "docs/knowledge/README.md", "title": "Knowledge", "summary": "How the system works. The first page is the workspace layout."}
+{"kind": "knowledge", "path": "docs/knowledge/workspace.md", "title": "Workspace", "summary": "Session layout, harnesses, secrets, FIM, and the ceci watch row. Checked against the launchers and lib/omni.sh."}
+{"kind": "research", "path": "docs/research/README.md", "title": "Research", "summary": "Working research. The first note is the 2026-08-27 packaging study."}
+{"kind": "research", "path": "docs/research/packaging.md", "title": "Packaging research", "summary": "How this tree is packaged for Debian, RPM, Arch, Homebrew, OpenBSD, and a POSIX Makefile. Written 2026-08-27."}
+{"kind": "runbook", "path": "docs/runbooks/README.md", "title": "Runbooks", "summary": "Steps an operator runs. First run, jumpbox, and the WSL install guide at the repo root."}
+{"kind": "runbook", "path": "docs/runbooks/first-run.md", "title": "First run", "summary": "Store keys with omni-secret, pick harnesses with omni-config, launch the workspace."}
+{"kind": "runbook", "path": "docs/runbooks/jumpbox.md", "title": "Jumpbox", "summary": "SSH to a configured jumpbox, or sshfs a quoted @target from that host."}
+{"kind": "archived", "path": "docs/archived/README.md", "title": "Archived", "summary": "Retired documents. Not required to match the code. Nothing has been moved here yet."}
+{"kind": "report", "path": "docs/reports/README.md", "title": "Reports", "summary": "Audits that cross more than one directory. None have been written yet."}

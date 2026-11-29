@@ -1,5 +1,7 @@
 # 🤖 AGENT PRIME DIRECTIVE
 
+`docs/toc.jsonl` is the only docs index. `python3 scripts/check-docs.py` must pass. A plan file is listed in the toc and is not required to match the code.
+
 **All AI Agents contributing to this repository MUST strictly adhere to the following Git Worktree methodology.**
 
 ### 🛑 Rule 1: No Direct Commits to Main

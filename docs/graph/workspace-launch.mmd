@@ -1,0 +1,29 @@
+%% Workspace launch, as launch-ai-workspace and lib/omni.sh run.
+%% Secrets: docs/graph/key-backends.mmd
+%% Watch row: docs/graph/watch-row.mmd
+flowchart TD
+  start["launch-ai-workspace [session | @target]"] --> boot["Resolve OMNI_TERM_AI_HOME\nlib/boot.sh or packaged lib/omni.sh"]
+  boot --> cfg{"Config file exists"}
+  cfg -->|no and tty| wizard["Sibling omni-config wizard"]
+  cfg -->|yes| load
+  wizard --> load["omni_load_config\nliteral KEY=VALUE, never sourced"]
+  load --> skip{"OMNI_SKIP_JUMPBOX unset"}
+  skip -->|no| tmuxok
+  skip -->|@target and jumpbox set| sshfs["ssh -t jumpbox\nsshfs target:/ then launch"]
+  skip -->|@target and no jumpbox| dieJump["die: set jumpbox"]
+  skip -->|ai-session and jumpbox set| sshj["ssh -t jumpbox\nOMNI_SKIP_JUMPBOX=1 exec launch-ai-workspace"]
+  skip -->|local| tmuxok{"tmux on PATH"}
+  sshfs --> remote["workspace on that host"]
+  sshj --> remote
+  tmuxok -->|no| dieTmux["die: install tmux"]
+  tmuxok -->|yes| nvim["omni_ensure_nvim_config\nNVIM_APPNAME=omni-term-ai"]
+  nvim --> exist{"session exists on socket omni-term-ai"}
+  exist -->|attach| env
+  exist -->|kill or new name| harness
+  exist -->|create| harness["validate left and right harnesses"]
+  harness -->|unknown or missing binary| dieH["print install hint and die"]
+  harness -->|ok| layout["new-session Command Center\nsplit -v then split -h on pane 0\npane 0 left harness, pane 1 right, pane 2 shell\nnew-window Editor: nvim -c Neotree show"]
+  layout --> env["omni_apply_tmux_env"]
+  env --> keys["omni_export_harness_keys\nomni_apply_azure_config\nomni_publish_tmux_secrets"]
+  keys --> detect["omni-ceci-detect once per session"]
+  detect --> attach["attach-session or switch-client"]

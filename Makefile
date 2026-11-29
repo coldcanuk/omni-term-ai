@@ -76,6 +76,8 @@ clean:
 	@echo "Nothing to clean."
 
 test:
+	python3 scripts/check-docs.py
+	python3 scripts/test_check_docs.py
 	sh packaging/tests/verify-install.sh
 
 deb:

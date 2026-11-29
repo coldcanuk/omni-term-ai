@@ -1,0 +1,21 @@
+%% Secret backend pick, as omni_secret_backend in lib/omni.sh runs.
+flowchart TD
+  get["omni-secret get or store name"] --> over{"OMNI_SECRET_BACKEND set"}
+  over -->|yes| that["use that backend"]
+  over -->|no| tool{"secret-tool on PATH"}
+  tool -->|yes| wsl{"WSL"}
+  wsl -->|no| st["secret-tool\nservice omni-term-ai api NAME"]
+  wsl -->|yes| bus{"session bus up\nDBUS_SESSION_BUS_ADDRESS or /run/user/uid/bus"}
+  bus -->|yes| st
+  bus -->|no| darwin
+  tool -->|no| darwin{"uname Darwin and security on PATH"}
+  darwin -->|yes| sec["security find-generic-password\nomni-term-ai.NAME"]
+  darwin -->|no| pass{"pass on PATH"}
+  pass -->|yes| passb["pass show omni-term-ai/NAME"]
+  pass -->|no| file["mode 0600 file\n~/.config/omni-term-ai/secrets/NAME"]
+  st --> assign["omni_assign_secret\nstored value replaces env\nmissing value is not exported empty"]
+  sec --> assign
+  passb --> assign
+  file --> assign
+  that --> assign
+  assign --> tmux["omni_publish_tmux_secrets\nset-environment -g or -u"]
